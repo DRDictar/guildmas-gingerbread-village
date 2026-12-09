@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f8eee0">
+  <title>Gingerbread Village | Guildmas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #392928;
+      --muted: #6b5249;
+      --berry: #87343d;
+      --pine: #28544b;
+      --paper: #f8eee0;
+      --card: #fff9ee;
+      --line: #dfcbb8;
+      --focus: #006272;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 88% 0%, #f4dfc8 0%, transparent 50%),
+        repeating-linear-gradient(0deg, #83574606 0 1px, transparent 1px 4px),
+        var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(1232px, calc(100% - 2 * clamp(14px, 4vw, 56px)));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .masthead, .wordmark, .edition, .panel-top, .map-time, .stock-head, .ledger-foot, .site-footer {
+      display: flex;
+      align-items: center;
+    }
+
+    .masthead {
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 17px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark { gap: 10px; }
+
+    .crest {
+      width: 42px;
+      height: 42px;
+      flex: none;
+    }
+
+    .brand {
+      color: var(--pine);
+      font-family: var(--serif);
+      font-size: 1.26rem;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1;
+    }
+
+    .brand-note, .edition, .kicker, .panel-top, .shop-kind, .stock-head, .site-footer {
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .brand-note {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .58rem;
+    }
+
+    .edition {
+      gap: 8px;
+      padding: 5px 10px;
+      border: 1px solid #bfc8b4;
+      border-radius: 999px;
+      color: var(--pine);
+      background: #f1f0e2;
+      font-size: .63rem;
+      text-align: center;
+    }
+
+    .spark { color: var(--berry); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(215px, 24%);
+      align-items: end;
+      gap: 16px 24px;
+      margin-block: clamp(25px, 3.1vw, 45px) 25px;
+    }
+
+    .kicker {
+      margin-bottom: 9px;
+      color: var(--berry);
+      font-size: .72rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.85rem, 7vw, 6.1rem);
+      font-weight: 700;
+      letter-spacing: -.069em;
+      line-height: .99;
+      overflow-wrap: anywhere;
+    }
+
+    h1 em { color: var(--berry); font-weight: 400; }
+
+    .lede {
+      max-width: 34ch;
+      margin-bottom: 4px;
+      padding-left: 15px;
+      border-left: 1px solid #b7786e;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(305px, 29%);
+      gap: 17px;
+    }
+
+    .map, .ledger {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 7px 20px #573b2820, 0 1px 1px #573b2810;
+    }
+
+    .panel-top {
+      min-height: 45px;
+      justify-content: space-between;
+      gap: 6px 12px;
+      flex-wrap: wrap;
+      padding: 8px 17px;
+      color: var(--pine);
+      font-size: .66rem;
+    }
+
+    .panel-top h2 { font: inherit; }
+    .map-time { gap: 6px; color: var(--muted); font-size: .59rem; }
+    .map-time svg { width: 13px; height: 13px; }
+    .map-art { background: #213540; }
+    .village-art { display: block; width: 100%; height: auto; }
+
+    .map-art .pin-halo { opacity: 0; transition: opacity .16s ease; }
+    .map-art .pin-stamp { fill: #fff0dd; stroke: #783f49; stroke-width: 2.5; }
+    .map-art .pin-number {
+      fill: #733843;
+      font: 700 13px var(--mono);
+      text-anchor: middle;
+    }
+
+    .map-art[data-stop="kiln"] .pin-kiln .pin-halo,
+    .map-art[data-stop="post"] .pin-post .pin-halo,
+    .map-art[data-stop="foundry"] .pin-foundry .pin-halo { opacity: 1; }
+
+    .map-art[data-stop="kiln"] .pin-kiln .pin-stamp,
+    .map-art[data-stop="post"] .pin-post .pin-stamp,
+    .map-art[data-stop="foundry"] .pin-foundry .pin-stamp {
+      fill: #87343d;
+      stroke: #fff0dd;
+    }
+
+    .map-art[data-stop="kiln"] .pin-kiln .pin-number,
+    .map-art[data-stop="post"] .pin-post .pin-number,
+    .map-art[data-stop="foundry"] .pin-foundry .pin-number { fill: #fff0dd; }
+
+    .tour { padding: 12px 15px 13px; }
+
+    .stops {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stop-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 7px 5px;
+      border: 1px solid #d8c6b5;
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fffaf3;
+      font-size: .83rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: background-color .16s ease, border-color .16s ease;
+    }
+
+    .stop-tab:hover { border-color: #a0645b; background: #f9eee3; }
+
+    .stop-tab[aria-selected="true"] {
+      border-color: #a75a60;
+      color: #792e39;
+      background: #f6e2dc;
+      box-shadow: inset 0 -2px #a75a60;
+    }
+
+    .tab-number {
+      display: grid;
+      width: 21px;
+      height: 21px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff5e7;
+      background: var(--pine);
+      font: 700 .66rem var(--mono);
+    }
+
+    .stop-tab[aria-selected="true"] .tab-number { background: var(--berry); }
+
+    .tour-keys {
+      margin: 10px 1px 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.25em;
+      padding-inline: .22em;
+      border: 1px solid #d6c3b3;
+      border-radius: 4px;
+      color: var(--ink);
+      background: #fbf0e3;
+      font: 700 .91em/1.35 var(--mono);
+      text-align: center;
+    }
+
+    .ledger {
+      display: flex;
+      flex-direction: column;
+      background: #fff7e9;
+    }
+
+    .ledger .panel-top { border-bottom: 1px dashed #d4baa6; }
+
+    .position {
+      padding: 3px 7px;
+      border: 1px solid #e1cabb;
+      border-radius: 4px;
+      color: var(--berry);
+      background: #fff0e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stop-details {
+      margin: 8px;
+      padding: 11px 11px 2px;
+      border-radius: 8px;
+    }
+
+    .shop-kind { color: var(--pine); font-size: .65rem; }
+    .stop-details.post .shop-kind { color: var(--berry); }
+    .stop-details.foundry .shop-kind { color: #534969; }
+
+    .stop-details h3 {
+      margin-block: 5px 8px;
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.25vw, 2.55rem);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      overflow-wrap: anywhere;
+    }
+
+    .shop-note {
+      color: var(--muted);
+      font-size: .87rem;
+      line-height: 1.52;
+    }
+
+    .stock-head {
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 19px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #dfcbb8;
+      color: var(--pine);
+      font-size: .65rem;
+    }
+
+    .stock-head h4 { font: inherit; }
+
+    .stock {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stock li {
+      display: grid;
+      grid-template-columns: 31px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+      padding-block: 9px;
+      border-bottom: 1px solid #e8d6c4;
+    }
+
+    .stock li:last-child { border-bottom: 0; }
+
+    .goods-mark {
+      width: 31px;
+      height: 31px;
+      padding: 6px;
+      border-radius: 8px;
+      color: #733541;
+      background: #f2ded6;
+    }
+
+    .goods-mark.mint { color: #28564b; background: #e0e9d9; }
+    .goods-mark.honey { color: #744a28; background: #f5e4c8; }
+
+    .goods-name {
+      display: block;
+      font-size: .83rem;
+      line-height: 1.3;
+    }
+
+    .goods-copy {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .73rem;
+      line-height: 1.4;
+    }
+
+    .quantity {
+      min-width: 2em;
+      padding: 3px 4px;
+      border-radius: 4px;
+      color: #684c3d;
+      background: #f0e4d4;
+      font: 700 .67rem/1.25 var(--mono);
+      text-align: center;
+    }
+
+    .ledger-foot {
+      gap: 7px;
+      margin: auto 13px 13px;
+      padding: 8px 10px;
+      border: 1px dashed #ddc5b1;
+      border-radius: 8px;
+      color: #694d41;
+      background: #fbefdf;
+      font-family: var(--serif);
+      font-size: .84rem;
+      font-style: italic;
+    }
+
+    .site-footer {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 5px 14px;
+      margin-top: 23px;
+      padding-block: 13px 19px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .62rem;
+    }
+
+    .site-footer strong { color: var(--pine); }
+    .symbols { position: absolute; width: 0; height: 0; }
+
+    @media (max-width: 855px) {
+      .experience { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 630px) {
+      .intro { grid-template-columns: minmax(0, 1fr); margin-bottom: 19px; }
+      .lede { margin-bottom: 0; padding-left: 11px; font-size: .88rem; }
+      .panel-top { padding-inline: 13px; }
+    }
+
+    @media (max-width: 435px) {
+      .masthead { padding-block: 12px; }
+      .brand { font-size: 1.1rem; }
+      .crest { width: 36px; height: 36px; }
+      .edition { padding-inline: 7px; font-size: .55rem; }
+      .tour { padding-inline: 9px; }
+      .stops { gap: 7px; }
+      .stop-tab { flex-direction: column; gap: 4px; padding: 7px 3px; font-size: .75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stop-tab, .map-art .pin-halo { transition: none; }
+    }
+
+    @media (forced-colors: active) {
+      .stop-tab[aria-selected="true"] { border: 2px solid Highlight; }
+      :focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-stack" viewBox="0 0 20 20">
+        <path d="M5 14h10v3H5zm1-4h8v4H6zm2-4h4v4H8zM10 3v1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 20 20">
+        <path d="M10 3a7 7 0 1 0 7 9.3A6 6 0 0 1 10 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M14 4v4m-2-2h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-lantern" viewBox="0 0 20 20">
+        <path d="M8 5V4a2 2 0 1 1 4 0v1M6 6h8l2 9-2 2H6l-2-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M6 14h8m-4-6v4m-2-2h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-flake" viewBox="0 0 20 20">
+        <path d="M10 2.7v14.6m-6.4-11 12.8 7.4m-12.8 0 12.8-7.4M7.7 4.5 10 6l2.3-1.5M7.7 15.5 10 14l2.3 1.5M4.4 8.8l2.4-.7.1-2.5m6.2 8.8.1-2.5 2.4-.7m-11.2 0 2.4.7.1 2.5m6.2-8.8.1 2.5 2.4.7" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-letter" viewBox="0 0 20 20">
+        <path d="M3 5h14v10H3zM3.5 6l6.5 4.7L16.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-parcel" viewBox="0 0 20 20">
+        <path d="M4 8h12v9H4zm-1-2h14v3H3zm7 0v11m0-11c-4-.1-5-2.4-3.1-3 1.6-.5 3.1 3 3.1 3s1.5-3.5 3.1-3c1.9.6.9 2.9-3.1 3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-rivet" viewBox="0 0 20 20">
+        <path d="m10 3 5.5 3.2v7.6L10 17l-5.5-3.2V6.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="10" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="icon-pane" viewBox="0 0 20 20">
+        <path d="m10 2.5 6.5 7.5-6.5 7.5L3.5 10Zm0 0v15M3.5 10h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-spool" viewBox="0 0 20 20">
+        <path d="M5 3h10v3H5zm0 11h10v3H5zm2 0V6m6 8V6m-6 4 6-2m-6 5 6-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead shell">
+    <div class="wordmark">
+      <svg class="crest" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle cx="22" cy="22" r="21" fill="#28544b"/>
+        <circle cx="22" cy="22" r="17.5" fill="none" stroke="#a6bba4" stroke-dasharray="1 2.3"/>
+        <path d="M11 23.5 22 13l11 10.5M14.5 22v10h15V22" fill="#ca825c" stroke="#fff1d7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 32v-6q2-3 4 0v6M22 9v2m-11 4 1 1m21-1-1 1" fill="none" stroke="#fff1d7" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="22" cy="20" r="1.4" fill="#fff1d7"/>
+      </svg>
+      <p class="brand">Guildmas <span class="brand-note">The Winter Guild</span></p>
+    </div>
+    <p class="edition"><span class="spark" aria-hidden="true">✦</span> Winter Field Guide</p>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="kicker"><span aria-hidden="true">✦</span> An after-dark winter walk</p>
+        <h1>Gingerbread <em>Village</em></h1>
+      </div>
+      <p class="lede">Follow the sugared lane to three little shops. Their windows are warm, and every shelf is full of make-believe.</p>
+    </div>
+
+    <div class="experience">
+      <section class="map" aria-labelledby="map-title">
+        <div class="panel-top">
+          <h2 id="map-title">Illustrated village map</h2>
+          <p class="map-time">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+            Winter evening
+          </p>
+        </div>
+
+        <div class="map-art" data-stop="kiln">
+          <svg class="village-art" viewBox="0 0 864 376" width="864" height="376" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sky" x2="0%" y2="100%">
+                <stop stop-color="#182a36"/>
+                <stop offset="1" stop-color="#486269"/>
+              </linearGradient>
+              <linearGradient id="snow" x2="0%" y2="100%">
+                <stop stop-color="#f8eadf"/>
+                <stop offset="1" stop-color="#d9c0c3"/>
+              </linearGradient>
+              <linearGradient id="cookie" x2="0%" y2="100%">
+                <stop stop-color="#d38c5d"/>
+                <stop offset="1" stop-color="#a65843"/>
+              </linearGradient>
+              <linearGradient id="window" x2="0%" y2="100%">
+                <stop stop-color="#ffe7a9"/>
+                <stop offset="1" stop-color="#ec9a64"/>
+              </linearGradient>
+              <pattern id="sky-dust" width="155" height="101" patternUnits="userSpaceOnUse">
+                <g fill="#fbe9d3">
+                  <circle cx="10" cy="25" r="1" opacity=".32"/>
+                  <circle cx="39" cy="64" r="1.3" opacity=".58"/>
+                  <circle cx="67" cy="14" r=".8" opacity=".44"/>
+                  <circle cx="89" cy="85" r="1.1" opacity=".37"/>
+                  <circle cx="132" cy="42" r="1.5" opacity=".55"/>
+                  <circle cx="147" cy="95" r=".75" opacity=".7"/>
+                </g>
+              </pattern>
+              <pattern id="cane-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <rect width="12" height="12" fill="#fff0dc"/>
+                <path d="M0 0h4v12H0z" fill="#b55059"/>
+                <path d="M6 0h1v12H6z" fill="#e69a91"/>
+              </pattern>
+              <g id="star">
+                <path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/>
+              </g>
+              <g id="fir">
+                <path d="M0 0 12 23H6l14 22h-8l15 23H-27l15-23h-8l14-22h-6Z" fill="currentColor"/>
+                <path d="M0 0 10 20 1 17l-9 3Zm-5 26 4-5L6 24l10 16-13-7-10 7-7 1Zm-6 21 8-7 5 5 8-1 10 16-13-5-9 6-8-3-10 4Z" fill="#d3e1d9" opacity=".63"/>
+                <path d="M0 68v8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g id="bay-window">
+                <path d="M-16 16V-2a16 16 0 0 1 32 0v18Z" fill="#603a39" stroke="#6d423d" stroke-width="3"/>
+                <path d="M-12 12V-2a12 12 0 0 1 24 0v14Z" fill="url(#window)"/>
+                <path d="M0-13v26m-12-11h24" fill="none" stroke="#8d5541" stroke-width="2.3"/>
+                <path d="M-18 17h36" fill="none" stroke="#ffeddb" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g id="mint-candy">
+                <circle r="14" fill="#fff0dc" stroke="#843d46" stroke-width="2.6"/>
+                <path id="mint-swish" d="M0 0C1-6 5-9 8-10a13 13 0 0 0-9-3C-4-9-3-4 0 0Z" fill="#ba5661"/>
+                <use href="#mint-swish" transform="rotate(72)"/>
+                <use href="#mint-swish" transform="rotate(144)"/>
+                <use href="#mint-swish" transform="rotate(216)"/>
+                <use href="#mint-swish" transform="rotate(288)"/>
+              </g>
+            </defs>
+
+            <rect width="864" height="376" fill="url(#sky)"/>
+            <rect width="864" height="287" fill="url(#sky-dust)"/>
+            <path d="M80 94c41-11 72-10 109-6m375-25c23-9 51-10 77-5m85 50c29-6 59-5 84 1" fill="none" stroke="#86a6a1" stroke-width="2" opacity=".22" stroke-linecap="round"/>
+            <circle cx="714" cy="58" r="46" fill="#ffe2a5" opacity=".09"/>
+            <circle cx="714" cy="58" r="36" fill="#ffe2a5" opacity=".13"/>
+            <path d="M720 31a28 28 0 1 0 18 45 25 25 0 0 1-18-45Z" fill="#ffdf9b"/>
+            <g fill="#ffe2a5">
+              <use href="#star" transform="translate(103 67) scale(.78)"/>
+              <use href="#star" transform="translate(219 49) scale(.44)"/>
+              <use href="#star" transform="translate(317 78) scale(.95)"/>
+              <use href="#star" transform="translate(483 46) scale(.58)"/>
+              <use href="#star" transform="translate(569 99) scale(.86)"/>
+              <use href="#star" transform="translate(769 77) scale(.55)"/>
+              <use href="#star" transform="translate(811 135) scale(.77)"/>
+            </g>
+            <path d="M0 224q93-72 176-51c53 13 82 29 144 7 74-27 115-47 188-24 66 19 100 41 167 23 87-22 129-25 189 11v186H0Z" fill="#6a8282"/>
+            <path d="M0 240c70-17 106-47 166-39 49 7 72 26 121 24 80-3 122-50 197-44 86 6 112 52 187 38 75-14 122-19 193 9v148H0Z" fill="#a0aead"/>
+            <path d="M0 253c77-27 117-13 197-10 115 4 177-40 251-35 77 5 120 35 196 34 90-2 146-28 220-1v135H0Z" fill="#c2cbbe"/>
+            <g style="color:#456966">
+              <use href="#fir" transform="translate(37 176) scale(.9)"/>
+              <use href="#fir" transform="translate(74 202) scale(.58)"/>
+              <use href="#fir" transform="translate(278 177) scale(.85)"/>
+              <use href="#fir" transform="translate(308 196) scale(.66)"/>
+              <use href="#fir" transform="translate(334 221) scale(.36)"/>
+              <use href="#fir" transform="translate(541 183) scale(.83)"/>
+              <use href="#fir" transform="translate(565 199) scale(.62)"/>
+              <use href="#fir" transform="translate(813 173) scale(.96)"/>
+              <use href="#fir" transform="translate(845 197) scale(.72)"/>
+            </g>
+            <path d="M0 274c86-32 141-32 227-17 74 12 122 4 199-4 98-10 141-13 237 4 85 15 140 13 201-15v134H0Z" fill="url(#snow)"/>
+            <path d="M-35 374c156-67 260-55 391-36 143 21 211 9 303-12 92-22 149-21 238-5" fill="none" stroke="#bb98a0" stroke-width="39"/>
+            <path d="M-35 368c156-57 260-51 391-32 143 21 211 9 303-12 92-22 149-21 238-5" fill="none" stroke="#f4d2c5" stroke-width="24"/>
+            <path d="M-35 366c156-57 260-51 391-32 143 21 211 9 303-12 92-22 149-21 238-5" fill="none" stroke="#b08b91" stroke-width="1.7" stroke-dasharray="2 12" stroke-linecap="round"/>
+            <g fill="none" stroke="#fff1e0" stroke-width="3" opacity=".85" stroke-linecap="round">
+              <path d="M15 294q18-9 41-9m194 23q26-5 51 3m205-21q21-3 34 0m266 67q19-3 42 2M44 371q29-7 50-7"/>
+              <path d="M279 357q43-1 68 5m211 2q39-4 62-13"/>
+            </g>
+
+            <!-- Lights along the snowy lane -->
+            <g fill="none" stroke="#556661" stroke-width="2" stroke-linecap="round">
+              <path d="M248 175q46 35 99 1m172-2q43 28 89 0"/>
+            </g>
+            <g stroke="#6c544d" stroke-width="1.4">
+              <circle cx="265" cy="188" r="4" fill="#f9d394"/>
+              <circle cx="283" cy="196" r="4" fill="#f1a8a0"/>
+              <circle cx="302" cy="196" r="4" fill="#f9d394"/>
+              <circle cx="322" cy="191" r="4" fill="#b4d9ab"/>
+              <circle cx="539" cy="186" r="4" fill="#f1a8a0"/>
+              <circle cx="558" cy="191" r="4" fill="#f9d394"/>
+              <circle cx="578" cy="188" r="4" fill="#b4d9ab"/>
+            </g>
+
+            <!-- The Cookie Kiln, with a hearth-red gable -->
+            <g transform="translate(57 104)" stroke-linejoin="round">
+              <ellipse cx="104" cy="187" rx="104" ry="13" fill="#886e75" opacity=".28"/>
+              <path d="M149 26c7-7-4-13-1-19 3-5 15-6 13-12-1-5-8-7-14-5" fill="none" stroke="#edd8c9" stroke-width="3.5" opacity=".59" stroke-linecap="round"/>
+              <path d="M136 79V26h29v62Z" fill="#a8574c" stroke="#634147" stroke-width="4"/>
+              <path d="M138 42h25m-23 15h23m-14-29v14m6 0v14" fill="none" stroke="#7c4747" stroke-width="2"/>
+              <path d="M133 28q7-9 20-5l13-1 3 8q-12 5-35 3Z" fill="#fff1de"/>
+              <path d="M155 113h44v61q0 8-9 8h-33Z" fill="#b06a4f" stroke="#674043" stroke-width="4"/>
+              <path d="M130 117 155 80l54 36-5 12h-66Z" fill="#a95455" stroke="#674043" stroke-width="4"/>
+              <path d="m145 99 11-16 50 34" fill="none" stroke="#fff0db" stroke-width="6" stroke-linecap="round"/>
+              <path d="M22 88h146v88q0 9-9 9H30q-8 0-8-8Z" fill="url(#cookie)" stroke="#674043" stroke-width="4"/>
+              <path d="M19 162h145m-133-43h17m-11 8h19m83-13h14m-15 8h19m-124 48h11m99 0h13" fill="none" stroke="#794440" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+              <path d="M7 88 91 25l88 63-9 14H15Z" fill="#a64f50" stroke="#674043" stroke-width="5"/>
+              <path d="M38 74q11 5 21 0m7 0q12 5 23 0m7 0q11 5 22 0m6 0q12 5 24 0M54 64q10 4 21 1m36-1q10 4 22 0m-103 22q13 5 25 0m8 0q12 5 24 0m8 0q13 5 25 0m8 0q13 5 26 0" fill="none" stroke="#dc9390" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M6 88 91 24l87 64" fill="none" stroke="#ffedda" stroke-width="9" stroke-linecap="round"/>
+              <path d="M16 99q7 5 13 0 7 8 14 0 8 6 15 0 7 7 14 0 8 8 15 0 7 6 14 0 7 7 14 0 7 8 14 0 7 6 14 0 8 7 15 0 6 5 12 0" fill="none" stroke="#ffedda" stroke-width="5" stroke-linecap="round"/>
+              <use href="#mint-candy" transform="translate(91 59) scale(.85)"/>
+              <use href="#bay-window" transform="translate(48 144) scale(.78)"/>
+              <use href="#bay-window" transform="translate(143 144) scale(.78)"/>
+              <use href="#bay-window" transform="translate(183 149) scale(.65)"/>
+              <path d="M75 184v-43q0-17 19-17t19 17v43Z" fill="#41675d" stroke="#674043" stroke-width="4"/>
+              <path d="M81 181v-41q0-10 13-10t13 10v41m-14-50v50" fill="none" stroke="#97b3a0" stroke-width="1.8"/>
+              <circle cx="104" cy="158" r="3" fill="#ffda92"/>
+              <path d="M69 185q25-8 50 0m-97-2q16-8 35 0m80 0q14-7 30 0m11-1q11-4 20 0" fill="none" stroke="#ffeddb" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- The Peppermint Post, topped with a candy spire -->
+            <g transform="translate(336 54)" stroke-linejoin="round">
+              <ellipse cx="95" cy="236" rx="100" ry="13" fill="#886e75" opacity=".3"/>
+              <path d="M14 145h41v83q0 7-9 7H16q-8 0-8-8Z" fill="#af634c" stroke="#653e45" stroke-width="4"/>
+              <path d="m1 150 34-36 33 30-7 12H4Z" fill="#577b70" stroke="#653e45" stroke-width="4"/>
+              <path d="m3 148 32-35 28 26m-58 16q9 5 18 0 8 6 17 0" fill="none" stroke="#fff0dc" stroke-width="5" stroke-linecap="round"/>
+              <use href="#bay-window" transform="translate(23 193) scale(.62)"/>
+              <path d="M40 94h112v132q0 9-9 9H49q-9 0-9-9Z" fill="url(#cookie)" stroke="#653e45" stroke-width="4"/>
+              <path d="M144 155h36v71q0 9-9 9h-27Z" fill="#a76a4d" stroke="#653e45" stroke-width="4"/>
+              <path d="m137 155 19-30 31 28-3 12h-47Z" fill="#55786b" stroke="#653e45" stroke-width="4"/>
+              <path d="m148 137 8-13 30 30m-32 8q8 6 14 0 6 6 14 0" fill="none" stroke="#fff0dc" stroke-width="5" stroke-linecap="round"/>
+              <use href="#bay-window" transform="translate(164 194) scale(.55)"/>
+              <path d="M49 106h10v124H49zm85 0h10v124h-10z" fill="url(#cane-stripe)" stroke="#97524d" stroke-width="2" />
+              <path d="M84 14Q89 1 96 0q7 5 9 14l-6 16H90Z" fill="#d47878" stroke="#6e424d" stroke-width="3"/>
+              <path d="M95 4q-6 6-6 12" fill="none" stroke="#ffe8d2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M28 101 96 20l68 81-6 14H32Z" fill="#b26067" stroke="#653e45" stroke-width="5"/>
+              <path d="M57 78h28m9 0h25m-72 13h19m12 0h28m8 0h29M71 64h22m8 0h19" fill="none" stroke="#e8a5a2" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 100 96 19l68 81m-131 10q9 6 18 0 8 7 17 0 9 7 18 0 8 7 17 0 9 7 18 0 8 7 17 0 8 6 18 0" fill="none" stroke="#fff0de" stroke-width="7" stroke-linecap="round"/>
+              <use href="#mint-candy" transform="translate(96 65)"/>
+              <use href="#bay-window" transform="translate(96 140) scale(.78)"/>
+              <path d="M70 232v-47q0-18 26-18t26 18v47Z" fill="#a34c58" stroke="#653e45" stroke-width="4"/>
+              <path d="M76 229v-43q0-13 20-13t20 13v43Z" fill="none" stroke="#eab1a0" stroke-width="2"/>
+              <path d="M82 190h28v18H82zm1 1 13 9 13-9" fill="none" stroke="#ffedd8" stroke-width="2.3"/>
+              <circle cx="111" cy="217" r="2.8" fill="#ffdc96"/>
+              <path d="M9 233q13-6 28 0m6-1q9-6 20 0m2 3q31-8 59 0m5-2q9-5 20 0m4 0q10-6 23 0" fill="none" stroke="#fff0de" stroke-width="6" stroke-linecap="round"/>
+              <path d="M186 235v-25" stroke="#765447" stroke-width="4" stroke-linecap="round"/>
+              <path d="M178 200h17q8 0 8 8v8h-25Z" fill="#b75b62" stroke="#703d48" stroke-width="2"/>
+              <path d="M175 216v-8q0-8 5-8t5 8v8Z" fill="#e28d8b" stroke="#703d48" stroke-width="2"/>
+              <path d="M195 211v-16h8v5h-8" fill="#ffdd99" stroke="#765447" stroke-width="1.5"/>
+            </g>
+
+            <!-- The Frosting Foundry, with a mint roof and sugar glass -->
+            <g transform="translate(597 112)" stroke-linejoin="round">
+              <ellipse cx="107" cy="178" rx="108" ry="13" fill="#886e75" opacity=".28"/>
+              <path d="M161 62V30h23v38Z" fill="#a36150" stroke="#634149" stroke-width="4"/>
+              <path d="M164 40h18m-13 1v13h13" fill="none" stroke="#76444a" stroke-width="2"/>
+              <path d="M159 32q9-11 25-5l4 5q-11 6-29 0Z" fill="#fff0dd"/>
+              <path d="M73 17q2-11 11-11t11 11m-17-1v-3m12 3v-3" fill="none" stroke="#e6a297" stroke-width="4" stroke-linecap="round"/>
+              <path d="M23 91h169v78q0 9-9 9H31q-8 0-8-8Z" fill="url(#cookie)" stroke="#634149" stroke-width="4"/>
+              <path d="M8 91 84 19l48 45h51l25 29-8 13H14Z" fill="#4b756e" stroke="#634149" stroke-width="5"/>
+              <path d="M33 77q9 5 20 0m8 0q10 5 20 0m8 0q10 5 20 0m10 0q11 5 21 0m7 0q12 5 23 0m8 0q10 5 16 0M49 65q10 3 20 0m8 0q10 4 20 0m8 0q8 4 16 0" fill="none" stroke="#9ac0a4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 91 84 19l48 45h51l24 29m-193 9q8 7 17 0 9 7 18 0 8 7 17 0 8 7 17 0 8 7 17 0 8 7 17 0 8 7 17 0 8 7 17 0 8 7 17 0 8 7 17 0 6 5 13 0" fill="none" stroke="#ffefda" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="84" cy="62" r="16" fill="#664247" stroke="#ffeddb" stroke-width="3"/>
+              <circle cx="84" cy="62" r="12.5" fill="url(#window)"/>
+              <path d="M84 51v22m-9.5-16.5 19 11m-19 0 19-11" stroke="#8c5849" stroke-width="2" stroke-linecap="round"/>
+              <path d="M105 117h75v40h-75Z" fill="#f4d5af" stroke="#734845" stroke-width="4"/>
+              <path d="M112 122h62v30h-62Z" fill="url(#window)" stroke="#874f46" stroke-width="2.5"/>
+              <path d="M132 122v30m21-30v30m-41-14h62" fill="none" stroke="#8d5541" stroke-width="2.4"/>
+              <path d="M104 118h79l-4 7q-5 4-10-1-6 5-12 0-5 5-12 0-6 5-12 0-6 5-12 0-6 5-13 0Z" fill="#6c9b85" stroke="#4b6657" stroke-width="2"/>
+              <path d="M34 176v-38q0-19 25-19t25 19v38Z" fill="#5d6d78" stroke="#634149" stroke-width="4"/>
+              <path d="M41 174v-35q0-13 18-13t18 13v35" fill="none" stroke="#aec8bd" stroke-width="2"/>
+              <path d="m59 133 8 10-8 10-8-10Z" fill="url(#window)" stroke="#634149" stroke-width="2"/>
+              <circle cx="72" cy="157" r="2.7" fill="#ffdf97"/>
+              <path d="M25 177q8-5 14 0m-4 1q24-6 49 0m10-1q14-5 28 0m9 0q16-7 32 0m10-1q8-4 19 1" fill="none" stroke="#fff0dd" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <g style="color:#53746a">
+              <use href="#fir" transform="translate(28 225) scale(.81)"/>
+              <use href="#fir" transform="translate(267 238) scale(.68)"/>
+              <use href="#fir" transform="translate(582 230) scale(.79)"/>
+              <use href="#fir" transform="translate(832 225) scale(.86)"/>
+            </g>
+            <g fill="#bb6b72" stroke="#fff0dc" stroke-width="2.1">
+              <path d="M63 306q0-11 7-11t7 11Z"/>
+              <path d="M236 296q0-10 6-10t6 10Z"/>
+              <path d="M548 294q0-12 7-12t7 12Z"/>
+              <path d="M803 303q0-12 8-12t8 12Z"/>
+            </g>
+            <g fill="#689080" stroke="#fff0dc" stroke-width="2.1">
+              <path d="M52 312q0-14 8-14t8 14Z"/>
+              <path d="M318 296q0-12 7-12t7 12Z"/>
+              <path d="M525 301q0-10 6-10t6 10Z"/>
+              <path d="M791 305q0-9 6-9t6 9Z"/>
+            </g>
+            <g fill="none" stroke="#fff1df" stroke-width="3" stroke-linecap="round">
+              <path d="M157 294v14m275-15v26m273-25v5" stroke-dasharray="1 5"/>
+              <path d="M142 294q15-5 31 0m243-1q16-6 32 0m242 1q15-5 31 0"/>
+            </g>
+            <g class="pin-kiln" transform="translate(157 325)">
+              <circle class="pin-halo" r="22" fill="#ffe1b9" stroke="#a76b6a" stroke-width="1.5" stroke-dasharray="2 3"/>
+              <circle class="pin-stamp" r="14"/>
+              <text class="pin-number" y="4.5">1</text>
+            </g>
+            <g class="pin-post" transform="translate(432 342)">
+              <circle class="pin-halo" r="22" fill="#ffe1b9" stroke="#a76b6a" stroke-width="1.5" stroke-dasharray="2 3"/>
+              <circle class="pin-stamp" r="14"/>
+              <text class="pin-number" y="4.5">2</text>
+            </g>
+            <g class="pin-foundry" transform="translate(705 313)">
+              <circle class="pin-halo" r="22" fill="#ffe1b9" stroke="#a76b6a" stroke-width="1.5" stroke-dasharray="2 3"/>
+              <circle class="pin-stamp" r="14"/>
+              <text class="pin-number" y="4.5">3</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tour">
+          <div class="stops" role="tablist" aria-label="Village stops" aria-describedby="tour-keys">
+            <button class="stop-tab" type="button" role="tab" id="tab-kiln" aria-controls="stop-kiln" aria-selected="true" tabindex="0" data-stop="kiln">
+              <span class="tab-number" aria-hidden="true">1</span> <span>Cookie Kiln</span>
+            </button>
+            <button class="stop-tab" type="button" role="tab" id="tab-post" aria-controls="stop-post" aria-selected="false" tabindex="-1" data-stop="post">
+              <span class="tab-number" aria-hidden="true">2</span> <span>Peppermint Post</span>
+            </button>
+            <button class="stop-tab" type="button" role="tab" id="tab-foundry" aria-controls="stop-foundry" aria-selected="false" tabindex="-1" data-stop="foundry">
+              <span class="tab-number" aria-hidden="true">3</span> <span>Frosting Foundry</span>
+            </button>
+          </div>
+          <p class="tour-keys" id="tour-keys">
+            Choose a stop. On a keyboard, Tab to the stops, then use
+            <kbd><span class="sr-only">Left Arrow</span><span aria-hidden="true">←</span></kbd> and
+            <kbd><span class="sr-only">Right Arrow</span><span aria-hidden="true">→</span></kbd>.
+            <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last stops. Tab again to reach the ledger.
+          </p>
+        </div>
+      </section>
+
+      <section class="ledger" aria-labelledby="ledger-title">
+        <div class="panel-top">
+          <h2 id="ledger-title">Shop ledger</h2>
+          <p class="position" aria-hidden="true" id="stop-position">01 / 03</p>
+        </div>
+
+        <section class="stop-details kiln" id="stop-kiln" role="tabpanel" aria-labelledby="tab-kiln" tabindex="0">
+          <p class="shop-kind">01 <span aria-hidden="true">·</span> The bakery</p>
+          <h3>Cookie Kiln</h3>
+          <p class="shop-note">The village baker fires one last tray of roof tiles before banking the hearth for the night.</p>
+          <div class="stock-head"><h4>Make-believe inventory</h4><span aria-hidden="true">Qty</span></div>
+          <ul class="stock" role="list">
+            <li>
+              <svg class="goods-mark honey" aria-hidden="true" focusable="false"><use href="#icon-stack"/></svg>
+              <div><strong class="goods-name">Cardamom chimneys</strong><p class="goods-copy">Twice-baked stacks with sugared smoke.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>04</span>
+            </li>
+            <li>
+              <svg class="goods-mark" aria-hidden="true" focusable="false"><use href="#icon-moon"/></svg>
+              <div><strong class="goods-name">Moon-crisp shingles</strong><p class="goods-copy">Molasses tiles for midnight repairs.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>12</span>
+            </li>
+            <li>
+              <svg class="goods-mark mint" aria-hidden="true" focusable="false"><use href="#icon-lantern"/></svg>
+              <div><strong class="goods-name">Hearthcrumb lantern</strong><p class="goods-copy">A biscuit light that never goes stale.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>01</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="stop-details post" id="stop-post" role="tabpanel" aria-labelledby="tab-post" tabindex="0" hidden>
+          <p class="shop-kind">02 <span aria-hidden="true">·</span> The mailroom</p>
+          <h3>Peppermint Post</h3>
+          <p class="shop-note">Under the candy spire, the night postmaster sorts letters by constellation instead of street.</p>
+          <div class="stock-head"><h4>Make-believe inventory</h4><span aria-hidden="true">Qty</span></div>
+          <ul class="stock" role="list">
+            <li>
+              <svg class="goods-mark" aria-hidden="true" focusable="false"><use href="#icon-flake"/></svg>
+              <div><strong class="goods-name">Snowflake postage</strong><p class="goods-copy">Stamps for letters addressed by starlight.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>09</span>
+            </li>
+            <li>
+              <svg class="goods-mark mint" aria-hidden="true" focusable="false"><use href="#icon-letter"/></svg>
+              <div><strong class="goods-name">Twist-tie telegrams</strong><p class="goods-copy">Peppermint ribbons with tiny news.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>03</span>
+            </li>
+            <li>
+              <svg class="goods-mark honey" aria-hidden="true" focusable="false"><use href="#icon-parcel"/></svg>
+              <div><strong class="goods-name">Winterwish parcels</strong><p class="goods-copy">Packed with paper stars and good luck.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>02</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="stop-details foundry" id="stop-foundry" role="tabpanel" aria-labelledby="tab-foundry" tabindex="0" hidden>
+          <p class="shop-kind">03 <span aria-hidden="true">·</span> The repair shop</p>
+          <h3>Frosting Foundry</h3>
+          <p class="shop-note">Behind the mint-green roof, the icing guild fixes everything from wonky hinges to melting snowmen.</p>
+          <div class="stock-head"><h4>Make-believe inventory</h4><span aria-hidden="true">Qty</span></div>
+          <ul class="stock" role="list">
+            <li>
+              <svg class="goods-mark mint" aria-hidden="true" focusable="false"><use href="#icon-rivet"/></svg>
+              <div><strong class="goods-name">Royal-icing rivets</strong><p class="goods-copy">Piped fasteners for wobbly cookie walls.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>16</span>
+            </li>
+            <li>
+              <svg class="goods-mark honey" aria-hidden="true" focusable="false"><use href="#icon-pane"/></svg>
+              <div><strong class="goods-name">Sugar-glass panes</strong><p class="goods-copy">Mint-tinted panes for snowy views.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>06</span>
+            </li>
+            <li>
+              <svg class="goods-mark" aria-hidden="true" focusable="false"><use href="#icon-spool"/></svg>
+              <div><strong class="goods-name">Snowdrift spools</strong><p class="goods-copy">A winding of icing for each roof edge.</p></div>
+              <span class="quantity"><span class="sr-only">Quantity: </span>03</span>
+            </li>
+          </ul>
+        </section>
+
+        <p class="ledger-foot"><span class="spark" aria-hidden="true">✦</span> All stock is fictional. No coins needed.</p>
+      </section>
+
+      <p class="sr-only" id="tour-status" role="status" aria-atomic="true"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <p><strong>Guildmas Village</strong> <span aria-hidden="true">·</span> No. 01</p>
+    <p>Made of crumbs &amp; good cheer <span class="spark" aria-hidden="true">✦</span></p>
+  </footer>
+
+  <script>
+    const tablist = document.querySelector('.stops');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const map = document.querySelector('.map-art');
+    const position = document.getElementById('stop-position');
+    const status = document.getElementById('tour-status');
+    let activeIndex = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+
+    function showStop(index, moveFocus = false) {
+      const changed = index !== activeIndex;
+      if (changed) {
+        activeIndex = index;
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        map.dataset.stop = tabs[index].dataset.stop;
+        position.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`;
+      }
+      if (moveFocus) tabs[index].focus();
+      if (changed) {
+        status.textContent = `Stop ${index + 1} of ${tabs.length}: ${panels[index].querySelector('h3').textContent}. Make-believe inventory updated.`;
+      }
+    }
+
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => showStop(index)));
+
+    tablist.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+
+      let next;
+      switch (event.key) {
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      showStop(next, true);
+    });
+  </script>
+</body>
+</html>
